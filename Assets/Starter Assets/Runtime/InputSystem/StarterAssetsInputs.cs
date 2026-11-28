@@ -13,8 +13,16 @@ namespace StarterAssets
 		public bool jump;
 		public bool walk;
 		public bool sprint;
-		public bool lightAttack;
-		public bool heavyAttack;
+		public bool dodge;
+		[SerializeField] float dodgeTapWindow = 0.2f;
+		float _pressTime;
+		bool _pressed;
+		public bool transformation;
+		public bool drawArcana, discardArcana, stashArcana;
+		public bool lightAttack, heavyAttack;
+		public bool lightAttackHeld, heavyAttackHeld;
+		private bool _lightDown, _heavyDown;
+		public bool block;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -49,9 +57,24 @@ namespace StarterAssets
 			WalkInput(value.isPressed);
 		}
 
+		void Update()
+		{
+			if (_pressed && !sprint && Time.time - _pressTime >= dodgeTapWindow)
+				sprint = true;
+		}
+		
 		public void OnSprint(InputValue value)
 		{
-			SprintInput(value.isPressed);
+			if (value.isPressed)
+			{
+				_pressed = true;
+				_pressTime = Time.time;
+				return;
+			}
+			if (_pressed && !sprint)
+				dodge = true;
+			_pressed = false;
+			sprint = false;
 		}
 
 		public void OnLightAttack(InputValue value)
@@ -62,6 +85,29 @@ namespace StarterAssets
 		public void OnHeavyAttack(InputValue value)
 		{
 			HeavyAttackInput(value.isPressed);
+		}
+		
+		public void OnBlock(InputValue value)
+		{
+			BlockInput(value.isPressed);
+		}
+
+		public void OnTransformation(InputValue value)
+		{
+			TransformationInput(value.isPressed);
+		}
+
+		public void OnDrawArcana(InputValue value)
+		{
+			DrawArcanaInput(value.isPressed);
+		}
+		public void OnDiscardArcana(InputValue value)
+		{
+			DiscardArcanaInput(value.isPressed);
+		}
+		public void OnStashArcana(InputValue value)
+		{
+			StashArcanaInput(value.isPressed);
 		}
 		
 #endif
@@ -94,12 +140,38 @@ namespace StarterAssets
 		
 		public void LightAttackInput(bool newLightAttackState)
 		{
-			lightAttack = newLightAttackState;
+			if (newLightAttackState && !_lightDown) lightAttack = true;   // only a false to true change counts as a press
+			_lightDown = newLightAttackState;
+			lightAttackHeld = newLightAttackState;
 		}
-		
 		public void HeavyAttackInput(bool newHeavyAttackState)
 		{
-			heavyAttack = newHeavyAttackState;
+			if (newHeavyAttackState && !_heavyDown) heavyAttack = true;
+			_heavyDown = newHeavyAttackState;
+			heavyAttackHeld = newHeavyAttackState;
+		}
+		
+		public void BlockInput(bool newBlockState)
+		{
+			block = newBlockState;
+		}
+
+		public void TransformationInput(bool newTransformationState)
+		{
+			transformation = newTransformationState;
+		}
+
+		public void DrawArcanaInput(bool newDrawArcanaState)
+		{
+			drawArcana = newDrawArcanaState;
+		}
+		public void DiscardArcanaInput(bool newDiscardArcanaState)
+		{
+			discardArcana = newDiscardArcanaState;
+		}
+		public void StashArcanaInput(bool newStashArcanaState)
+		{
+			stashArcana = newStashArcanaState;
 		}
 		
 		private void OnApplicationFocus(bool hasFocus)

@@ -58,8 +58,28 @@
                 },
                 {
                     "name": "Light Attack",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "af0d0f5c-660b-4cc4-b050-bcb075ec4d3c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "Heavy Attack",
+                    "type": "Value",
+                    "id": "d766d32c-ab05-4de0-a036-ecebd6604e96",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "Block",
+                    "type": "PassThrough",
+                    "id": "5f32c575-6410-453b-9220-bfe4898b1df7",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -67,9 +87,39 @@
                     "priority": 0
                 },
                 {
-                    "name": "Heavy Attack",
+                    "name": "Transformation",
                     "type": "Button",
-                    "id": "d766d32c-ab05-4de0-a036-ecebd6604e96",
+                    "id": "b791297b-1e5d-458f-8b8c-4aab7b628c6a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "DrawArcana",
+                    "type": "Button",
+                    "id": "5972cf0b-17f4-4e1d-ad5b-ad556258d655",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "DiscardArcana",
+                    "type": "Button",
+                    "id": "a804dfcf-ae88-4c46-9280-449e4b784880",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "StashArcana",
+                    "type": "Button",
+                    "id": "174d6378-2d1c-4efa-b668-f3b52c2b96b1",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -268,7 +318,7 @@
                 {
                     "name": "",
                     "id": "a9d88cac-7283-4027-879c-0f224856bc45",
-                    "path": "<Gamepad>/rightTrigger",
+                    "path": "<Gamepad>/leftStickPress",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -317,6 +367,116 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Heavy Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9a3aa4fb-313a-407d-8741-c83c92201fa5",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";KeyboardMouse",
+                    "action": "Block",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "06831af4-fadd-4c62-955a-fc5961060daa",
+                    "path": "<Gamepad>/leftShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Block",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e34a6024-c2dd-4e4c-b702-51309926f892",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";KeyboardMouse",
+                    "action": "DrawArcana",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7d6efd86-10be-49c5-864c-3202235b1531",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "DrawArcana",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b5c2fbdf-4a5f-4d61-ae96-a0c61c502c5e",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";KeyboardMouse",
+                    "action": "Transformation",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cc956ae3-3f82-4bca-a12f-90a4eab3b280",
+                    "path": "<Gamepad>/rightStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Transformation",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2a44eec1-566b-4e64-8192-e632f0751782",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";KeyboardMouse",
+                    "action": "DiscardArcana",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "389bef58-afd6-43b3-9922-03b4c15bde7d",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "DiscardArcana",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "246b856d-aa17-4ad7-9a02-dfe59c0caecf",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";KeyboardMouse",
+                    "action": "StashArcana",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "468f10e0-59f6-4a7c-9235-5356c5cc01c8",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "StashArcana",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
