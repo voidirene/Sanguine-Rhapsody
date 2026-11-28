@@ -140,7 +140,7 @@ public class PauseMenu : MonoBehaviour
     {
         if (!unlockCursor) return;
 
-        if(menuIsOpen)
+        if(isOpen)
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -187,5 +187,6 @@ public class PauseMenu : MonoBehaviour
         if (pauseGameWhileOpen && isOpen)
         {
             Time.timeScale = 1f;
+        }
     }
 }
