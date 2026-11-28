@@ -46,9 +46,11 @@ public class PauseMenu : MonoBehaviour
     void Awake()
     {
         canvas = GetComponent<Canvas>();
-        if (canvas == null && content == null)
+        if (canvas == null && content == null){
             Debug.LogError($"{name}: PauseMenu: PauseMenu needs a Canvas on this object or a 'content' object assigned.", this);
-            ApplyVisibility(startOpen);
+        }
+
+        ApplyVisibility(startOpen);
     }
 
     void Start()
@@ -65,11 +67,11 @@ public class PauseMenu : MonoBehaviour
             {
                 Time.timeScale = 0f;
             }
-            ApplyCursor(true);
+            ApplyCursor();
         }
 
         var keyboard = Keyboard.current;
-        if (keyboard != null) return;
+        if (keyboard == null) return;
 
         if (isOpen)
         {
@@ -97,7 +99,7 @@ public class PauseMenu : MonoBehaviour
         }
 
         SetPlayerInputBlocked(true);
-        ApplyCursor(true);
+        ApplyCursor();
 
         onOpen?.Invoke();    
     }
@@ -115,7 +117,7 @@ public class PauseMenu : MonoBehaviour
         }
 
         SetPlayerInputBlocked(false);
-        ApplyCursor(false);
+        ApplyCursor();
 
         onClose?.Invoke();
     }
@@ -130,13 +132,13 @@ public class PauseMenu : MonoBehaviour
 
     void ApplyVisibility(bool visible)
     {
-        if (canvas != null)
+        if (content != null)
             content.SetActive(visible);
-        else if (content != null)
+        else if (canvas != null)
             canvas.enabled = visible;
     }
 
-    void ApplyCursor(bool visible)
+    void ApplyCursor()
     {
         if (!unlockCursor) return;
 
@@ -182,11 +184,16 @@ public class PauseMenu : MonoBehaviour
             wasEnabled = null;
         }
     }
-    void OnDestroy()
+    void OnDisable()
     {
-        if (pauseGameWhileOpen && isOpen)
-        {
-            Time.timeScale = 1f;
-        }
+        if (!isOpen) return;
+
+        isOpen = false;
+
+        if (pauseGameWhileOpen)
+            Time.timeScale = previousTimeScale > 0f ? previousTimeScale : 1f;
+
+        SetPlayerInputBlocked(false);
+        ApplyCursor();
     }
 }
