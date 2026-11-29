@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -25,8 +26,10 @@ namespace Gamekit3D
         public bool isInvulnerable { get; set; }
         public float currentHitPoints { get; private set; }
 
-        public UnityEvent OnDeath, OnReceiveDamage, OnHitWhileInvulnerable, OnBecomeVulnerable, OnResetDamage;
-
+        public UnityEvent OnDeath;
+        public Action<float, float> OnReceiveDamage;
+        public UnityEvent OnHitWhileInvulnerable, OnBecomeVulnerable, OnResetDamage;
+        
         protected float m_timeSinceLastHit = 0.0f;
         protected Collider m_Collider;
 
@@ -94,7 +97,7 @@ namespace Gamekit3D
             if (currentHitPoints <= 0)
                 schedule += OnDeath.Invoke; //This avoid race condition when objects kill each other.
             else
-                OnReceiveDamage.Invoke();
+                OnReceiveDamage.Invoke(currentHitPoints, maxHitPoints);
         }
 
         void LateUpdate()

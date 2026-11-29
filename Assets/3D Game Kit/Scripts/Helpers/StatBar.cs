@@ -1,3 +1,4 @@
+using Gamekit3D;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,10 +7,23 @@ using UnityEngine.UI;
 /// Call SetValue(current, max) when the stat value changes to fill the slider to match.
 /// </summary>
 
+enum StatBarType
+{
+    Undefined,
+    Health,
+    Ecstasy
+}
+
 [RequireComponent(typeof(Slider))]
 public class StatBar : MonoBehaviour
 {
+    [SerializeField] private StatBarType statBarType;
+    
+    [SerializeField] private Damageable damageable;
+    [SerializeField] private EcstasyMeter ecstasyMeter;
+    
     private Slider slider;
+    
     void Awake()
     {
         slider = GetComponent<Slider>();
@@ -18,6 +32,29 @@ public class StatBar : MonoBehaviour
         slider.minValue = 0f;
         slider.maxValue = 1f;
         slider.wholeNumbers = false;
+    }
+
+    void OnEnable()
+    {
+        if (statBarType == StatBarType.Health)
+        {
+            damageable.OnReceiveDamage += SetValue;
+        }
+        else if (statBarType == StatBarType.Ecstasy)
+        {
+            ecstasyMeter.OnValueChanged += SetNormalized;
+        }
+    }
+    void OnDisable()
+    {
+        if (statBarType == StatBarType.Health)
+        {
+            damageable.OnReceiveDamage -= SetValue;
+        }
+        else if (statBarType == StatBarType.Ecstasy)
+        {
+            ecstasyMeter.OnValueChanged -= SetNormalized;
+        }
     }
 
     public void SetValue(float current, float max)
