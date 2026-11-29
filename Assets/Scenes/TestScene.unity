@@ -16927,7 +16927,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8660503576454666901, guid: a4dc352053f7b504eb058542c6daa9b6, type: 3}
       propertyPath: drainPerSecond
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8660503576454666901, guid: a4dc352053f7b504eb058542c6daa9b6, type: 3}
       propertyPath: transformThreshold
